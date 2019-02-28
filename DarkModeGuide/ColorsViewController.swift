@@ -25,8 +25,22 @@ extension ColorsViewController: NSTableViewDelegate {
         let color = colors[row]
         cell.colorBox.fillColor = color
         cell.titleTextField.stringValue = color.colorNameComponent
+        cell.colorTextField.stringValue = color.rgbDescription
         cell.descriptionTextField.stringValue = colorDescriptions[color.colorNameComponent] ?? "No description."
         return cell
+    }
+}
+
+private extension NSColor {
+    
+    var rgbDescription: String {
+        guard let rgbColor = usingColorSpace(.genericRGB) else { return "Can't get RGB values" }
+
+        let red = Int(rgbColor.redComponent * 255)
+        let green = Int(rgbColor.greenComponent * 255)
+        let blue = Int(rgbColor.blueComponent * 255)
+        let alpha = Int(rgbColor.alphaComponent * 100)
+        return String(format: "RGB: (%1$d, %2$d, %3$d), Hex: #%1$02X%2$02X%3$02X, Alpha: %4$d%%", red, green, blue, alpha)
     }
 }
 
