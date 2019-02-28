@@ -689,7 +689,7 @@
                         <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
                         <rect key="contentRect" x="196" y="240" width="480" height="270"/>
                         <rect key="screenRect" x="0.0" y="0.0" width="1680" height="1027"/>
-                        <toolbar key="toolbar" implicitIdentifier="68B80D15-5245-401A-924F-370EB93FCD21" centeredItem="1X3-0N-vdt" autosavesConfiguration="NO" displayMode="iconOnly" sizeMode="regular" id="zGc-te-FsP">
+                        <toolbar key="toolbar" implicitIdentifier="68B80D15-5245-401A-924F-370EB93FCD21" centeredItem="1X3-0N-vdt" autosavesConfiguration="NO" allowsUserCustomization="NO" displayMode="iconOnly" sizeMode="regular" id="zGc-te-FsP">
                             <allowedToolbarItems>
                                 <toolbarItem implicitItemIdentifier="NSToolbarShowColorsItem" id="fU6-8L-4Or"/>
                                 <toolbarItem implicitItemIdentifier="NSToolbarShowFontsItem" id="YRj-CM-RD5"/>
@@ -771,7 +771,7 @@
                                     <rect key="frame" x="1" y="1" width="448" height="298"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
-                                        <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnReordering="NO" columnSelection="YES" columnResizing="NO" multipleSelection="NO" autosaveColumns="NO" rowHeight="51" rowSizeStyle="automatic" usesAutomaticRowHeights="YES" viewBased="YES" id="0SL-4D-8zR">
+                                        <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" selectionHighlightStyle="none" columnReordering="NO" columnResizing="NO" multipleSelection="NO" emptySelection="NO" autosaveColumns="NO" typeSelect="NO" rowHeight="51" rowSizeStyle="automatic" usesAutomaticRowHeights="YES" viewBased="YES" id="0SL-4D-8zR" customClass="NoEmptyRowsTableView" customModule="DarkModeGuide" customModuleProvider="target">
                                             <rect key="frame" x="0.0" y="0.0" width="448" height="298"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <size key="intercellSpacing" width="3" height="2"/>
@@ -779,7 +779,7 @@
                                             <tableViewGridLines key="gridStyleMask" horizontal="YES"/>
                                             <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
                                             <tableColumns>
-                                                <tableColumn width="445" minWidth="40" maxWidth="1000" id="U0K-ZR-o4g">
+                                                <tableColumn width="445" minWidth="40" maxWidth="10000" id="U0K-ZR-o4g">
                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border">
                                                         <font key="font" metaFont="smallSystem"/>
                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
@@ -788,16 +788,24 @@
                                                     <customCell key="dataCell" alignment="left" id="n23-tm-sya"/>
                                                     <tableColumnResizingMask key="resizingMask" resizeWithTable="YES"/>
                                                     <prototypeCellViews>
-                                                        <tableCellView identifier="Cell" id="6Zp-A8-heF" customClass="ColorCellView" customModule="DarkModeGuide" customModuleProvider="target">
+                                                        <tableCellView identifier="Cell" misplaced="YES" id="6Zp-A8-heF" customClass="ColorCellView" customModule="DarkModeGuide" customModuleProvider="target">
                                                             <rect key="frame" x="1" y="1" width="445" height="51"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
                                                                 <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="4" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="J9z-Pb-i01">
-                                                                    <rect key="frame" x="8" y="8" width="340" height="35"/>
+                                                                    <rect key="frame" x="8" y="8" width="340" height="56"/>
                                                                     <subviews>
                                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsExpansionToolTips="YES" translatesAutoresizingMaskIntoConstraints="NO" id="FIA-Ka-kae">
-                                                                            <rect key="frame" x="-2" y="18" width="54" height="17"/>
+                                                                            <rect key="frame" x="-2" y="39" width="54" height="17"/>
                                                                             <textFieldCell key="cell" sendsActionOnEndEditing="YES" id="JKG-I8-D2L">
+                                                                                <font key="font" metaFont="titleBar"/>
+                                                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                                                            </textFieldCell>
+                                                                        </textField>
+                                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsExpansionToolTips="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8oR-2j-1g7">
+                                                                            <rect key="frame" x="-2" y="18" width="54" height="17"/>
+                                                                            <textFieldCell key="cell" selectable="YES" sendsActionOnEndEditing="YES" id="vYY-iW-1Zy">
                                                                                 <font key="font" metaFont="titleBar"/>
                                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
@@ -815,16 +823,18 @@
                                                                     <visibilityPriorities>
                                                                         <integer value="1000"/>
                                                                         <integer value="1000"/>
+                                                                        <integer value="1000"/>
                                                                     </visibilityPriorities>
                                                                     <customSpacing>
+                                                                        <real value="3.4028234663852886e+38"/>
                                                                         <real value="3.4028234663852886e+38"/>
                                                                         <real value="3.4028234663852886e+38"/>
                                                                     </customSpacing>
                                                                 </stackView>
                                                                 <box horizontalHuggingPriority="251" boxType="custom" borderType="none" borderWidth="0.0" translatesAutoresizingMaskIntoConstraints="NO" id="1An-O4-1XL">
-                                                                    <rect key="frame" x="356" y="0.0" width="89" height="51"/>
+                                                                    <rect key="frame" x="356" y="0.0" width="89" height="72"/>
                                                                     <view key="contentView" id="sIJ-ih-st6">
-                                                                        <rect key="frame" x="0.0" y="0.0" width="89" height="51"/>
+                                                                        <rect key="frame" x="0.0" y="0.0" width="89" height="72"/>
                                                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                                     </view>
                                                                 </box>
@@ -841,6 +851,7 @@
                                                             </constraints>
                                                             <connections>
                                                                 <outlet property="colorBox" destination="1An-O4-1XL" id="IZ9-XL-Zi9"/>
+                                                                <outlet property="colorTextField" destination="8oR-2j-1g7" id="AEN-jn-qFq"/>
                                                                 <outlet property="descriptionTextField" destination="Ptv-PX-pZV" id="A1d-Nd-rdf"/>
                                                                 <outlet property="titleTextField" destination="FIA-Ka-kae" id="5Cn-ia-NFk"/>
                                                             </connections>
@@ -891,7 +902,7 @@
                                     <rect key="frame" x="1" y="1" width="448" height="298"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
-                                        <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnReordering="NO" columnSelection="YES" columnResizing="NO" multipleSelection="NO" autosaveColumns="NO" rowHeight="50" rowSizeStyle="automatic" usesAutomaticRowHeights="YES" viewBased="YES" id="5vo-6T-EwS">
+                                        <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnReordering="NO" columnSelection="YES" columnResizing="NO" multipleSelection="NO" autosaveColumns="NO" rowHeight="50" rowSizeStyle="automatic" usesAutomaticRowHeights="YES" viewBased="YES" id="5vo-6T-EwS" customClass="NoEmptyRowsTableView" customModule="DarkModeGuide" customModuleProvider="target">
                                             <rect key="frame" x="0.0" y="0.0" width="448" height="298"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <size key="intercellSpacing" width="3" height="2"/>
@@ -899,7 +910,7 @@
                                             <tableViewGridLines key="gridStyleMask" horizontal="YES"/>
                                             <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
                                             <tableColumns>
-                                                <tableColumn width="445" minWidth="40" maxWidth="1000" id="jan-es-0LU">
+                                                <tableColumn width="445" minWidth="40" maxWidth="10000" id="jan-es-0LU">
                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border">
                                                         <font key="font" metaFont="smallSystem"/>
                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>

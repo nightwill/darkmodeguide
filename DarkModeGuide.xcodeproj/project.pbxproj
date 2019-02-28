@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DB5DE344221C2C5C00124CFA /* NoEmptyRowsTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB5DE343221C2C5C00124CFA /* NoEmptyRowsTableView.swift */; };
 		DBF4884C221A810E0038D7F6 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBF4884B221A810E0038D7F6 /* AppDelegate.swift */; };
 		DBF48850221A810E0038D7F6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DBF4884F221A810E0038D7F6 /* Assets.xcassets */; };
 		DBF48853221A810E0038D7F6 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DBF48851221A810E0038D7F6 /* Main.storyboard */; };
@@ -18,6 +19,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		DB5DE343221C2C5C00124CFA /* NoEmptyRowsTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoEmptyRowsTableView.swift; sourceTree = "<group>"; };
 		DBF48848221A810E0038D7F6 /* DarkModeGuide.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DarkModeGuide.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DBF4884B221A810E0038D7F6 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		DBF4884F221A810E0038D7F6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -67,6 +69,7 @@
 				DBF48865221B41B10038D7F6 /* FontsViewController.swift */,
 				DBF4885F221B0B050038D7F6 /* ColorCellView.swift */,
 				DBF48867221BCD640038D7F6 /* FontCellView.swift */,
+				DB5DE343221C2C5C00124CFA /* NoEmptyRowsTableView.swift */,
 				DBF4884F221A810E0038D7F6 /* Assets.xcassets */,
 				DBF48851221A810E0038D7F6 /* Main.storyboard */,
 				DBF48854221A810E0038D7F6 /* Info.plist */,
@@ -145,6 +148,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DB5DE344221C2C5C00124CFA /* NoEmptyRowsTableView.swift in Sources */,
 				DBF48868221BCD640038D7F6 /* FontCellView.swift in Sources */,
 				DBF4885C221AA51F0038D7F6 /* WindowController.swift in Sources */,
 				DBF4885E221B0AB30038D7F6 /* ColorsViewController.swift in Sources */,
